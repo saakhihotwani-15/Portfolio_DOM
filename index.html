@@ -73,6 +73,54 @@
         <a href="https://www.linkedin.com" target="_blank">LinkedIn</a> |
         <a href="https://github.com" target="_blank">GitHub</a>
     </footer>
+    <h2>DOM Manipulation Practice</h2>
+
+<!-- 1. Paragraph Change -->
+<p id="demoText">This is original text.</p>
+<button onclick="changeText()">Change Text</button>
+
+<hr>
+
+<!-- 2. Dynamic List -->
+<ul id="myList"></ul>
+<button onclick="addItem()">Add Item</button>
+<button onclick="removeItem()">Remove Last Item</button>
+
+<hr>
+
+<!-- 4. Background Color Change -->
+<button onclick="changeColor('lightblue')">Blue</button>
+<button onclick="changeColor('lightgreen')">Green</button>
+<button onclick="changeColor('lightpink')">Pink</button>
 
 </body>
 </html>
+<script>
+    // 1. Change paragraph text
+    function changeText() {
+        document.getElementById("demoText").innerText = "Text has been changed!";
+    }
+
+    // 2. Add list item
+    let count = 1;
+    function addItem() {
+        let li = document.createElement("li");
+        li.innerText = "Item " + count;
+        document.getElementById("myList").appendChild(li);
+        count++;
+    }
+
+    // 3. Remove last item
+    function removeItem() {
+        let list = document.getElementById("myList");
+        if (list.lastChild) {
+            list.removeChild(list.lastChild);
+        }
+    }
+
+    // 4. Change background color
+    function changeColor(color) {
+        document.body.style.backgroundColor = color;
+    }
+</script>
+
